@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineVerse | The Ultimate Space for Movie Lovers</title>
+  <meta name="description" content="Discover, watchlist, and review your favorite movies on CineVerse. Get smart personalized recommendations based on your tastes.">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Dynamic Notifications (Toasts) -->
+  <div id="toast-container" style="position: fixed; bottom: 24px; right: 24px; z-index: 1100; display: flex; flex-direction: column; gap: 8px;"></div>
+
+  <!-- Header Navigation -->
+  <header id="main-header">
+    <div class="container header-container">
+      <a href="#" class="logo" id="logo-link">
+        <i class="fa-solid fa-clapperboard"></i>
+        <span>CineVerse</span>
+      </a>
+      
+      <nav>
+        <a href="#home" class="nav-link active" data-view="home">Home</a>
+        <a href="#browse" class="nav-link" data-view="browse">Browse</a>
+        <a href="#watchlist" class="nav-link" data-view="watchlist">Watchlist</a>
+        <a href="#recommendations" class="nav-link" data-view="recommendations">Recommendations</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#browse" class="search-trigger" id="header-search-btn" title="Search Movies">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </a>
+        <div class="watchlist-badge-container">
+          <button class="watchlist-btn" id="header-watchlist-btn" data-view="watchlist">
+            <i class="fa-solid fa-bookmark"></i>
+            <span>Watchlist</span>
+            <span class="watchlist-count" id="nav-watchlist-count">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Views Container -->
+  <main>
+    
+    <!-- 1. HOME VIEW -->
+    <section id="view-home" class="view-section active">
+      <!-- Hero Banner of Featured Movie -->
+      <div class="hero" id="hero-section">
+        <div class="hero-bg" id="hero-background"></div>
+        <div class="container" style="width: 100%;">
+          <div class="hero-content">
+            <div class="hero-tag" id="hero-tag">
+              <i class="fa-solid fa-fire"></i> Featured Spotlight
+            </div>
+            <h1 class="hero-title" id="hero-title">Interstellar</h1>
+            <div class="hero-meta">
+              <span class="hero-rating"><i class="fa-solid fa-star"></i> <span id="hero-rating-val">8.7</span></span>
+              <span id="hero-year">2014</span>
+              <span id="hero-duration">2h 49m</span>
+              <span id="hero-genre">Sci-Fi</span>
+            </div>
+            <p class="hero-overview" id="hero-overview">
+              A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="hero-details-btn">
+                <i class="fa-solid fa-circle-info"></i> More Details
+              </button>
+              <button class="btn btn-secondary" id="hero-watchlist-btn">
+                <i class="fa-solid fa-plus"></i> Add to Watchlist
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trending Section -->
+      <div class="container" style="margin-top: 3.5rem;">
+        <div class="section-header">
+          <h2 class="section-title">Trending Now</h2>
+        </div>
+        <div class="carousel-outer">
+          <button class="carousel-btn carousel-btn-left" id="trending-left-btn"><i class="fa-solid fa-chevron-left"></i></button>
+          <div class="carousel-container" id="trending-carousel">
+            <!-- Dynamic Movie Cards -->
+          </div>
+          <button class="carousel-btn carousel-btn-right" id="trending-right-btn"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Top Rated Section -->
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Top Rated Masterpieces</h2>
+        </div>
+        <div class="carousel-outer">
+          <button class="carousel-btn carousel-btn-left" id="top-rated-left-btn"><i class="fa-solid fa-chevron-left"></i></button>
+          <div class="carousel-container" id="top-rated-carousel">
+            <!-- Dynamic Movie Cards -->
+          </div>
+          <button class="carousel-btn carousel-btn-right" id="top-rated-right-btn"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BROWSE VIEW -->
+    <section id="view-browse" class="view-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Explore Catalog</h2>
+            <p style="color: var(--text-secondary); margin-top: 0.25rem;">Browse and filter through our curation of absolute classics.</p>
+          </div>
+        </div>
+
+        <div class="browse-layout">
+          <!-- Sidebar Filters -->
+          <aside class="sidebar">
+            <h3 class="sidebar-title">Filters</h3>
+            
+            <!-- Search Filter -->
+            <div class="filter-group">
+              <label class="filter-label">Search Movies</label>
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="search-input" placeholder="Title, cast, or director...">
+              </div>
+            </div>
+
+            <!-- Genre Multi-Filters -->
+            <div class="filter-group">
+              <label class="filter-label">Genres</label>
+              <div class="genre-buttons" id="genre-filters-container">
+                <!-- Genre buttons go here dynamically -->
+              </div>
+            </div>
+
+            <!-- Rating Filter Slider -->
+            <div class="filter-group">
+              <label class="filter-label">Minimum Rating</label>
+              <div class="slider-container">
+                <input type="range" id="rating-filter" min="0" max="10" step="0.5" value="0">
+                <div class="slider-info">
+                  <span>0.0</span>
+                  <span style="color: var(--color-accent); font-weight: 700;" id="rating-filter-val">Any Rating</span>
+                  <span>10.0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Year Range Selector -->
+            <div class="filter-group">
+              <label class="filter-label">Release Era</label>
+              <div class="slider-container">
+                <input type="range" id="year-filter" min="1970" max="2026" step="1" value="1970">
+                <div class="slider-info">
+                  <span>1970</span>
+                  <span style="color: var(--color-primary); font-weight: 700;" id="year-filter-val">All Eras</span>
+                  <span>2026</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="clear-filters-btn" id="clear-filters-btn">
+              <i class="fa-solid fa-arrow-rotate-left"></i> Reset Filters
+            </button>
+          </aside>
+
+          <!-- Movie Catalog Main Grid -->
+          <div class="movie-grid" id="catalog-grid">
+            <!-- Dynamic Movie Cards -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WATCHLIST VIEW -->
+    <section id="view-watchlist" class="view-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Your Watchlist</h2>
+            <p style="color: var(--text-secondary); margin-top: 0.25rem;">Movies you are planning to watch. Offline persistent shelf.</p>
+          </div>
+        </div>
+
+        <div class="movie-grid" id="watchlist-grid">
+          <!-- Dynamic Movie Cards -->
+        </div>
+
+        <!-- Empty State Container -->
+        <div class="empty-state" id="watchlist-empty-state" style="display: none;">
+          <i class="fa-solid fa-clapperboard"></i>
+          <h3>Your Watchlist is empty</h3>
+          <p>Explore the catalog and add movies you wish to track. They will appear here!</p>
+          <button class="btn btn-primary" onclick="document.querySelector('[data-view=\'browse\']').click()">
+            <i class="fa-solid fa-compass"></i> Browse Movies
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RECOMMENDATIONS VIEW -->
+    <section id="view-recommendations" class="view-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Personalized Picks</h2>
+            <p style="color: var(--text-secondary); margin-top: 0.25rem;">Smart content suggestions custom tailored to your watch history and ratings.</p>
+          </div>
+        </div>
+
+        <p class="rec-intro" id="rec-intro-text">
+          Add movies to your <span>Watchlist</span> or write reviews to help CineVerse study your preferences and output personalized recommendations!
+        </p>
+
+        <div class="movie-grid" id="recommendations-grid">
+          <!-- Dynamic Movie Cards -->
+        </div>
+
+        <!-- Empty State Container -->
+        <div class="empty-state" id="recommendations-empty-state">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <h3>Need More Preferences</h3>
+          <p>Add your favorite movies to your watchlist or leave ratings, and CineVerse will analyze your tastes to recommend your next masterwork.</p>
+          <button class="btn btn-primary" onclick="document.querySelector('[data-view=\'browse\']').click()">
+            <i class="fa-solid fa-compass"></i> Build Taste Profile
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <i class="fa-solid fa-clapperboard"></i>
+            <span>CineVerse</span>
+          </a>
+          <p class="footer-desc">
+            Your premium virtual sanctuary for classic cinema, modern sci-fi masterpieces, and independent film projects. Built for and curated by movie lovers worldwide.
+          </p>
+        </div>
+        <div class="footer-links">
+          <h4 class="footer-links-title">Discover</h4>
+          <a href="#browse" class="footer-link" onclick="document.querySelector('[data-view=\'browse\']').click()">Browse Catalog</a>
+          <a href="#home" class="footer-link" onclick="document.querySelector('[data-view=\'home\']').click()">Trending Movies</a>
+          <a href="#recommendations" class="footer-link" onclick="document.querySelector('[data-view=\'recommendations\']').click()">Custom Picks</a>
+        </div>
+        <div class="footer-links">
+          <h4 class="footer-links-title">Your Profile</h4>
+          <a href="#watchlist" class="footer-link" onclick="document.querySelector('[data-view=\'watchlist\']').click()">Watchlist Shelf</a>
+          <a href="#recommendations" class="footer-link" onclick="document.querySelector('[data-view=\'recommendations\']').click()">Taste Analysis</a>
+          <span class="footer-link" style="cursor: not-allowed; opacity: 0.6;">Account Settings (Cloud Sync)</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 CineVerse. Made with <i class="fa-solid fa-heart" style="color: var(--color-primary)"></i> for cinephiles everywhere.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="social-link"><i class="fa-brands fa-letterboxd"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 5. MOVIE DETAIL MODAL -->
+  <div class="modal-overlay" id="movie-modal">
+    <div class="modal-wrapper">
+      <button class="modal-close-btn" id="modal-close-btn" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Modal Header Banner -->
+      <div class="modal-header-hero" id="modal-banner-bg">
+        <div class="modal-header-content">
+          <div class="modal-poster-wrapper">
+            <img src="" alt="" class="modal-poster" id="modal-poster-img">
+          </div>
+          <div class="modal-title-area">
+            <h2 class="modal-title" id="modal-title-text">Movie Title</h2>
+            <div class="modal-meta-row">
+              <span class="modal-rating-badge"><i class="fa-solid fa-star"></i> <span id="modal-rating-val">0.0</span></span>
+              <span id="modal-year-text">2020</span>
+              <span id="modal-duration-text">2h 15m</span>
+              <span id="modal-genre-text">Sci-Fi / Action</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Info Content -->
+      <div class="modal-body">
+        
+        <!-- Left Side: Synopsis, Trailer, Reviews -->
+        <div class="details-left">
+          
+          <!-- Synopsis -->
+          <div>
+            <h3 class="details-section-title">Synopsis</h3>
+            <p class="synopsis-text" id="modal-synopsis-text">
+              Detailed synopsis description goes here.
+            </p>
+          </div>
+
+          <!-- Trailer View -->
+          <div>
+            <h3 class="details-section-title">Cinematic Preview</h3>
+            <div class="trailer-container">
+              <div class="trailer-placeholder" id="modal-trailer-btn">
+                <img src="" id="modal-trailer-thumb" alt="Trailer preview">
+                <i class="fa-regular fa-circle-play"></i>
+                <span style="font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem; text-shadow: 0 2px 4px rgba(0,0,0,0.8);">Play Preview Trailer</span>
+              </div>
+              <iframe id="modal-trailer-iframe" src="" style="width: 100%; height: 100%; border: none; display: none;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <!-- Reviews/Comments section -->
+          <div class="reviews-section">
+            <h3 class="details-section-title">Viewer Reviews</h3>
+            
+            <div class="reviews-list" id="modal-reviews-list">
+              <!-- Dynamically populated reviews -->
+            </div>
+
+            <!-- Review Input Form -->
+            <form class="review-form" id="modal-review-form" onsubmit="event.preventDefault();">
+              <h4 style="font-weight: 600; font-size: 1rem;">Write a Review</h4>
+              
+              <div class="rating-select-wrapper">
+                <span class="info-label" style="margin-bottom: 0;">Your Rating:</span>
+                <div class="star-input-container" id="star-rating-selector">
+                  <i class="fa-regular fa-star star-input" data-rating="1"></i>
+                  <i class="fa-regular fa-star star-input" data-rating="2"></i>
+                  <i class="fa-regular fa-star star-input" data-rating="3"></i>
+                  <i class="fa-regular fa-star star-input" data-rating="4"></i>
+                  <i class="fa-regular fa-star star-input" data-rating="5"></i>
+                  <i class="fa-regular fa-star star-input" data-rating="6"></i>
+                  <i class="fa-regular fa-star star-input" data-rating="7"></i>
+                  <i class="fa-regular fa-star star-input" data-rating="8"></i>
+                  <i class="fa-regular fa-star star-input" data-rating="9"></i>
+                  <i class="fa-regular fa-star star-input" data-rating="10"></i>
+                </div>
+                <span id="star-rating-count-val" style="color: var(--color-accent); font-weight: 700;">Rate it</span>
+              </div>
+
+              <div class="review-input-group">
+                <input type="text" id="review-username-input" placeholder="Your name / Cinephile tag" required>
+              </div>
+
+              <div class="review-input-group">
+                <textarea id="review-text-input" placeholder="What are your thoughts on this movie? Mention writing styles, visuals, sound design..." required></textarea>
+              </div>
+
+              <button type="submit" class="submit-review-btn" id="review-submit-btn">
+                <i class="fa-solid fa-paper-plane"></i> Publish Review
+              </button>
+            </form>
+          </div>
+
+        </div>
+
+        <!-- Right Side: Crew Info, Cast, Watchlist add -->
+        <div class="details-right">
+          
+          <div class="modal-actions">
+            <button class="modal-watchlist-btn" id="modal-watchlist-toggle-btn">
+              <i class="fa-solid fa-bookmark"></i>
+              <span>Add to Watchlist</span>
+            </button>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-row">
+              <span class="info-label">Director</span>
+              <span class="info-value" id="modal-director-text">Christopher Nolan</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Writer</span>
+              <span class="info-value" id="modal-writer-text">Jonathan Nolan, Christopher Nolan</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Release Date</span>
+              <span class="info-value" id="modal-release-date-text">November 7, 2014</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Studio / Distributor</span>
+              <span class="info-value" id="modal-studio-text">Warner Bros. / Paramount</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="details-section-title" style="margin-bottom: 1.25rem;">Key Cast</h3>
+            <div class="cast-list" id="modal-cast-list">
+              <!-- Dynamically populated cast members -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Javascript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
